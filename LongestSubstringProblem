@@ -1,0 +1,29 @@
+#include <string>
+#include <algorithm>
+using namespace std;
+
+
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        string tempS = "";
+        string partial = "";
+        int high = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            partial = s.substr(i, s.length() - i);
+            tempS = "";
+            for (int j = 0; j < partial.length(); j++) {  // ← Index loop
+                char c = partial[j];
+                if (tempS.find(c) == string::npos) {
+                    tempS += c;
+                    high = max(high, (int)tempS.length());
+                } else {
+                    break;
+                }
+            }
+        }
+        return high;
+    }
+};
